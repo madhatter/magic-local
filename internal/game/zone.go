@@ -1,5 +1,7 @@
 package game
 
+import "math/rand/v2"
+
 // ZoneKind identifies a type of zone.
 type ZoneKind int
 
@@ -32,4 +34,11 @@ func (z *Zone) CardsControlledBy(p PlayerID) []*Card {
 		}
 	}
 	return result
+}
+
+// Shuffle randomizes the order of cards in the zone.
+func (z *Zone) Shuffle(r *rand.Rand) {
+	r.Shuffle(len(z.Cards), func(i, j int) {
+		z.Cards[i], z.Cards[j] = z.Cards[j], z.Cards[i]
+	})
 }
